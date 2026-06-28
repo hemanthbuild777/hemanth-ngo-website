@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeedHope Foundation — Founded by Hemanth Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#FF6B00;--orange2:#FF8C00;--orange3:#FFB347;
+  --yellow:#FFD700;--yellow2:#FFF176;
+  --red:#E53935;--red2:#FF5252;
+  --green:#2E7D32;--green2:#43A047;--green3:#81C784;
+  --white:#FFFFFF;--offwhite:#FFF8F0;--dark:#1A0A00;--dark2:#2D1200;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--offwhite);color:var(--dark);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);
+  padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 20px rgba(255,107,0,0.15);border-bottom:3px solid var(--orange)}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--orange),var(--red));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;
+  background:linear-gradient(135deg,var(--orange),var(--red));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:.6rem;color:var(--green2);font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:block;line-height:1}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--dark);text-decoration:none;font-weight:500;font-size:.88rem;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transition:transform .2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-donate{background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;padding:.6rem 1.5rem;border-radius:50px;font-weight:700;font-size:.85rem;text-decoration:none;transition:all .25s;box-shadow:0 4px 15px rgba(255,107,0,0.35)}
+.nav-donate:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,107,0,0.5)}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;padding:7rem 5% 4rem}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.35) saturate(1.2)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,0,0.85) 0%,rgba(229,57,53,0.75) 50%,rgba(0,0,0,0.6) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);color:#fff;padding:.4rem 1.2rem;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2rem}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:#fff;line-height:1.05;margin-bottom:1.5rem;text-shadow:0 4px 20px rgba(0,0,0,.3)}
+h1.hero-title .hl{color:var(--yellow);display:block}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,.9);line-height:1.8;max-width:560px;margin-bottom:2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-white{background:#fff;color:var(--orange);padding:.85rem 2rem;border-radius:50px;font-weight:800;font-size:.92rem;text-decoration:none;transition:all .25s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn-outline-white{border:2.5px solid rgba(255,255,255,.7);color:#fff;padding:.85rem 2rem;border-radius:50px;font-weight:600;font-size:.92rem;text-decoration:none;transition:all .25s}
+.btn-outline-white:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.hs-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:#fff;line-height:1}
+.hs-num sup{font-size:1.2rem;color:var(--yellow)}
+.hs-lbl{font-size:.72rem;color:rgba(255,255,255,.75);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-top:.2rem}
+
+/* WAVE */
+.wave-divider{margin-top:-2px;line-height:0}
+.wave-divider svg{display:block;width:100%}
+
+/* NUMBERS */
+#numbers{background:var(--offwhite);padding:5rem 5%}
+.numbers-inner{max-width:1100px;margin:0 auto}
+.n-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+.n-card{text-align:center;padding:2.5rem 1.5rem;border-radius:20px;background:#fff;box-shadow:0 8px 30px rgba(255,107,0,.1);border:2px solid transparent;transition:all .3s;position:relative;overflow:hidden}
+.n-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px}
+.n-card.c1::before{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.n-card.c2::before{background:linear-gradient(90deg,var(--green2),var(--green3))}
+.n-card.c3::before{background:linear-gradient(90deg,var(--red),var(--red2))}
+.n-card.c4::before{background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.n-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(255,107,0,.18);border-color:var(--orange)}
+.n-icon{font-size:2.5rem;margin-bottom:.8rem}
+.n-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.n-lbl{font-size:.8rem;color:#666;font-weight:600;margin-top:.4rem;letter-spacing:.04em}
+
+/* SHARED */
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:.8rem}
+h2.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--dark);line-height:1.15;margin-bottom:1rem}
+h2.sec-title span{color:var(--orange)}
+.sec-body{font-size:.98rem;line-height:1.85;color:#555;font-weight:300}
+.sec-header{text-align:center;max-width:620px;margin:0 auto 3.5rem}
+
+/* ABOUT */
+#about{padding:6rem 5%;background:#fff}
+.about-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-card-main{border-radius:24px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(255,107,0,.25)}
+.about-card-main img{width:100%;height:420px;object-fit:cover;display:block}
+.about-card-overlay{position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.founder-badge{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem}
+.founder-avatar{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.2);border:3px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.founder-name{font-size:1.1rem;font-weight:800;color:#fff}
+.founder-title{font-size:.75rem;color:rgba(255,255,255,.75);margin-top:.1rem}
+.about-quote{font-size:.9rem;font-style:italic;line-height:1.65;color:rgba(255,255,255,.9);border-left:3px solid var(--orange);padding-left:.9rem}
+.float-tag{position:absolute;top:1.5rem;right:1.5rem;background:var(--yellow);color:var(--dark);padding:.6rem 1rem;border-radius:12px;font-weight:800;font-size:.78rem;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.about-right .eyebrow,.about-right h2,.about-right .sec-body{text-align:left}
+.about-values{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.av{display:flex;align-items:flex-start;gap:1rem;padding:1.2rem;border-radius:14px;background:var(--offwhite);border-left:4px solid var(--orange);transition:all .2s}
+.av:hover{background:#fff0e6;transform:translateX(4px)}
+.av-icon{font-size:1.6rem;flex-shrink:0}
+.av-t{font-weight:700;color:var(--dark);font-size:.92rem}
+.av-d{font-size:.8rem;color:#666;margin-top:.2rem;line-height:1.6}
+
+/* PROGRAMS */
+#programs{padding:6rem 5%;background:linear-gradient(180deg,var(--offwhite) 0%,#FFF3E0 100%)}
+.prog-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.prog-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.07);transition:all .3s}
+.prog-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(255,107,0,.18)}
+.prog-img{width:100%;height:180px;object-fit:cover;display:block}
+.prog-top{padding:1.4rem 1.6rem 1rem;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff}
+.prog-top.green{background:linear-gradient(135deg,var(--green2),var(--green))}
+.prog-top.red{background:linear-gradient(135deg,var(--red),#b71c1c)}
+.prog-top.yellow{background:linear-gradient(135deg,#F57F17,var(--orange2))}
+.prog-emoji{font-size:1.8rem;margin-bottom:.5rem}
+.prog-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700}
+.prog-tag{display:inline-block;background:rgba(255,255,255,.25);padding:.2rem .7rem;border-radius:50px;font-size:.66rem;font-weight:600;margin-top:.4rem}
+.prog-body{padding:1.5rem}
+.prog-desc{font-size:.82rem;color:#555;line-height:1.75;margin-bottom:1.2rem}
+.prog-stats{display:flex;gap:1.5rem}
+.ps-num{font-weight:800;font-size:1.05rem;color:var(--orange)}
+.ps-lbl{font-size:.66rem;color:#888;text-transform:uppercase;letter-spacing:.06em}
+.prog-link{display:flex;align-items:center;gap:.4rem;color:var(--orange);font-weight:700;font-size:.82rem;text-decoration:none;margin-top:1rem;transition:gap .2s}
+.prog-link:hover{gap:.8rem}
+
+/* HOW */
+#how{padding:6rem 5%;background:#fff}
+.how-inner{max-width:1100px;margin:0 auto}
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative;margin-top:2rem}
+.how-steps::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--orange),var(--yellow),var(--green2));z-index:0}
+.how-step{text-align:center;padding:2rem 1.5rem;position:relative;z-index:1}
+.how-num{width:80px;height:80px;border-radius:50%;margin:0 auto 1.2rem;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.how-num img{width:100%;height:100%;object-fit:cover}
+.how-step-t{font-weight:700;color:var(--dark);margin-bottom:.4rem}
+.how-step-d{font-size:.8rem;color:#666;line-height:1.65}
+
+/* REAL IMAGES SECTION */
+#realwork{padding:5rem 5%;background:linear-gradient(135deg,#FFF3E0,var(--offwhite))}
+.realwork-inner{max-width:1100px;margin:0 auto}
+.rw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.rw-item{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;cursor:pointer}
+.rw-item:first-child{grid-column:span 2;aspect-ratio:16/7}
+.rw-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.rw-item:hover img{transform:scale(1.07)}
+.rw-caption{position:absolute;bottom:0;left:0;right:0;padding:1.2rem;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:.82rem;font-weight:600;transform:translateY(4px);transition:transform .3s}
+.rw-item:hover .rw-caption{transform:none}
+.rw-tag{display:inline-block;background:var(--orange);color:#fff;padding:.15rem .6rem;border-radius:4px;font-size:.65rem;font-weight:700;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* TESTIMONIALS */
+#testimonials{padding:6rem 5%;background:linear-gradient(135deg,#FF6B00,#E53935);position:relative;overflow:hidden}
+#testimonials::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:30px 30px}
+.testi-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.testi-inner .eyebrow{color:var(--yellow)}
+.testi-inner .sec-title{color:#fff}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1rem}
+.ts-card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:20px;overflow:hidden;transition:all .3s}
+.ts-card:hover{background:rgba(255,255,255,.2);transform:translateY(-4px)}
+.ts-img{width:100%;height:140px;object-fit:cover}
+.ts-body{padding:1.5rem}
+.ts-stars{color:var(--yellow);font-size:.9rem;margin-bottom:.8rem;letter-spacing:.1em}
+.ts-text{font-size:.85rem;color:rgba(255,255,255,.92);line-height:1.8;font-style:italic;margin-bottom:1.2rem}
+.ts-auth{display:flex;align-items:center;gap:.8rem}
+.ts-av{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.4)}
+.ts-name{font-weight:700;color:#fff;font-size:.85rem}
+.ts-loc{font-size:.7rem;color:rgba(255,255,255,.65);margin-top:.1rem}
+
+/* DONATE */
+#donate{padding:6rem 5%;background:var(--offwhite)}
+.donate-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.donate-amounts{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.5rem 0}
+.da{padding:.75rem 1.4rem;border-radius:50px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s;border:2.5px solid var(--orange);background:transparent;color:var(--orange)}
+.da:hover,.da.active{background:var(--orange);color:#fff;transform:scale(1.05)}
+.donate-impact{background:#fff;border-radius:20px;padding:2rem;border:2px solid #FFE0B2;margin-top:1.5rem}
+.di-title{font-weight:700;color:var(--dark);margin-bottom:1rem;font-size:.9rem}
+.di-items{display:flex;flex-direction:column;gap:.7rem}
+.di-item{display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:#555}
+.di-item::before{content:'✓';width:22px;height:22px;background:var(--green3);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0}
+.donate-box{background:linear-gradient(135deg,var(--orange),var(--red));border-radius:24px;padding:2.5rem;color:#fff}
+.donate-box h3{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;margin-bottom:.5rem}
+.donate-box p{font-size:.85rem;opacity:.85;margin-bottom:2rem}
+.df{margin-bottom:1.3rem}
+.df label{display:block;font-size:.74rem;font-weight:700;opacity:.85;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem}
+.df input,.df select{width:100%;padding:.75rem 1rem;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;color:#fff;font-size:.92rem;font-family:'Poppins',sans-serif;outline:none;transition:border-color .2s}
+.df input::placeholder{color:rgba(255,255,255,.6)}
+.df input:focus,.df select:focus{border-color:#fff}
+.df select option{color:var(--dark);background:#fff}
+.donate-btn{width:100%;padding:1rem;background:#fff;color:var(--orange);border:none;border-radius:50px;font-weight:800;font-size:1rem;cursor:pointer;transition:all .25s;font-family:'Poppins',sans-serif;margin-top:.5rem;letter-spacing:.04em;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.donate-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+
+/* FOUNDER */
+#founder{padding:5rem 5%;background:#fff;position:relative;overflow:hidden}
+.founder-bg{position:absolute;inset:0;z-index:0}
+.founder-bg img{width:100%;height:100%;object-fit:cover;opacity:.06}
+.founder-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.founder-photo{width:120px;height:120px;border-radius:50%;margin:0 auto 1.5rem;overflow:hidden;border:4px solid var(--yellow);box-shadow:0 8px 30px rgba(255,107,0,.35)}
+.founder-photo img{width:100%;height:100%;object-fit:cover}
+.founder-quote{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-style:italic;color:var(--dark);line-height:1.5;margin-bottom:1rem;max-width:700px;margin-left:auto;margin-right:auto}
+.founder-name-big{font-weight:800;color:var(--orange);font-size:1rem;letter-spacing:.04em}
+.founder-role{font-size:.8rem;color:#888;margin-top:.2rem}
+.founder-mission{margin-top:2.5rem;padding:2rem;background:linear-gradient(135deg,#FFF3E0,#FFE0B2);border-radius:20px;border-left:5px solid var(--orange)}
+.fm-text{font-size:.95rem;line-height:1.8;color:var(--dark2)}
+
+/* FOOTER */
+footer{background:var(--dark2);color:rgba(255,255,255,.7);padding:4rem 5% 2rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:2rem}
+.footer-brand .logo-text{font-size:1.6rem;display:block;margin-bottom:1rem}
+.footer-brand p{font-size:.83rem;line-height:1.75;max-width:260px}
+.fc h4{color:#fff;font-size:.82rem;font-weight:700;margin-bottom:1.2rem;letter-spacing:.08em;text-transform:uppercase}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.fc a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.82rem;transition:color .2s}
+.fc a:hover{color:var(--orange)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.75rem}
+.socials{display:flex;gap:.8rem}
+.soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:none;color:rgba(255,255,255,.7);transition:all .2s}
+.soc:hover{background:var(--orange);color:#fff;transform:scale(1.15)}
+
+/* ANIM */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.show{opacity:1;transform:none}
+
+/* RESP */
+@media(max-width:860px){
+  .about-grid,.donate-inner,.footer-top{grid-template-columns:1fr}
+  .rw-grid{grid-template-columns:1fr 1fr}.rw-item:first-child{grid-column:span 1;aspect-ratio:4/3}
+  .how-steps::before{display:none}
+  .nav-links{display:none}
+}
+@media(max-width:500px){
+  .footer-top{grid-template-columns:1fr}
+  .rw-grid{grid-template-columns:1fr}
+  nav{padding:.8rem 4%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="logo">
+    <div class="logo-icon">🍽️</div>
+    <div>
+      <span class="logo-text">FeedHope</span>
+      <span class="logo-sub">Foundation</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#realwork">Gallery</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+    <li><a href="#donate">Donate</a></li>
+  </ul>
+  <a href="#donate" class="nav-donate">❤️ Donate Now</a>
+</nav>
+
+<!-- HERO with real background image -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=80" alt="Children receiving food">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🍽️ No One Should Sleep Hungry</div>
+    <h1 class="hero-title">
+      Fighting Hunger,
+      <span class="hl">Feeding Hope</span>
+    </h1>
+    <p class="hero-sub">FeedHope Foundation, founded by <strong>Hemanth Kumar</strong>, ensures every person has access to nutritious food. We collect, cook, and deliver meals to the most vulnerable communities across India.</p>
+    <div class="hero-btns">
+      <a href="#donate" class="btn-white">🍱 Feed Someone Today</a>
+      <a href="#about" class="btn-outline-white">Learn Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs">
+        <div class="hs-num"><span id="c1">0</span><sup>K+</sup></div>
+        <div class="hs-lbl">Meals Served</div>
+      </div>
+      <div class="hs">
+        <div class="hs-num"><span id="c2">0</span><sup>+</sup></div>
+        <div class="hs-lbl">Cities Reached</div>
+      </div>
+      <div class="hs">
+        <div class="hs-num"><span id="c3">0</span><sup>+</sup></div>
+        <div class="hs-lbl">Volunteers</div>
+      </div>
+      <div class="hs">
+        <div class="hs-num"><span id="c4">0</span><sup>%</sup></div>
+        <div class="hs-lbl">Funds to Food</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider" style="background:linear-gradient(135deg,#FF6B00,#E53935)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,0 1080,60 1440,20 L1440,60 Z" fill="#FFF8F0"/>
+  </svg>
+</div>
+
+<!-- NUMBERS -->
+<section id="numbers" style="padding-top:2rem">
+  <div class="numbers-inner">
+    <div class="sec-header fade-up">
+      <div class="eyebrow">Our Impact in Numbers</div>
+      <h2 class="sec-title">Every Meal <span>Matters</span></h2>
+    </div>
+    <div class="n-grid">
+      <div class="n-card c1 fade-up"><div class="n-icon">🍱</div><div class="n-num">2.4M+</div><div class="n-lbl">Meals Delivered</div></div>
+      <div class="n-card c2 fade-up"><div class="n-icon">👨‍👩‍👧‍👦</div><div class="n-num">85K+</div><div class="n-lbl">Families Supported</div></div>
+      <div class="n-card c3 fade-up"><div class="n-icon">🏙️</div><div class="n-num">32</div><div class="n-lbl">Cities Across India</div></div>
+      <div class="n-card c4 fade-up"><div class="n-icon">🤝</div><div class="n-num">1,200+</div><div class="n-lbl">Active Volunteers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap fade-up">
+      <div class="about-card-main">
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80" alt="Volunteers serving food">
+        <div class="about-card-overlay">
+          <div class="founder-badge">
+            <div class="founder-avatar">👨‍💼</div>
+            <div>
+              <div class="founder-name">Hemanth Kumar</div>
+              <div class="founder-title">Founder & Executive Director</div>
+            </div>
+          </div>
+          <div class="about-quote">"I saw a child cry from hunger while nearby, food was being wasted. That moment changed everything."</div>
+        </div>
+      </div>
+      <div class="float-tag">🏆 Best NGO 2024</div>
+    </div>
+    <div class="about-right fade-up">
+      <div class="eyebrow">Who We Are</div>
+      <h2 class="sec-title">Our Mission to <span>End Hunger</span></h2>
+      <p class="sec-body">FeedHope Foundation was born in 2019 from a simple belief: no human being should go to bed hungry. We bridge the gap between food surplus and food scarcity through community kitchens, food rescue programs, and direct meal delivery.</p>
+      <div class="about-values">
+        <div class="av"><div class="av-icon">🍽️</div><div><div class="av-t">Zero Food Waste</div><div class="av-d">We rescue surplus food from hotels, events, and restaurants and redistribute it within hours.</div></div></div>
+        <div class="av"><div class="av-icon">💛</div><div><div class="av-t">Dignity First</div><div class="av-d">We serve freshly cooked meals — not leftovers. Everyone deserves to eat with dignity.</div></div></div>
+        <div class="av"><div class="av-icon">🌱</div><div><div class="av-t">Sustainable Impact</div><div class="av-d">Community kitchens that train locals, creating jobs while feeding thousands.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="sec-header fade-up">
+    <div class="eyebrow">What We Do</div>
+    <h2 class="sec-title">Our <span>Programs</span></h2>
+    <p class="sec-body">Four powerful initiatives, one goal — making hunger history in India.</p>
+  </div>
+  <div class="prog-grid">
+    <div class="prog-card fade-up">
+      <img class="prog-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" alt="Meal distribution">
+      <div class="prog-top">
+        <div class="prog-emoji">🍱</div>
+        <div class="prog-name">Daily Meal Drive</div>
+        <span class="prog-tag">Flagship Program</span>
+      </div>
+      <div class="prog-body">
+        <p class="prog-desc">Fresh, hot meals delivered every day to slums, construction sites, and railway platforms. 5,000 meals daily across 12 cities.</p>
+        <div class="prog-stats">
+          <div class="ps"><div class="ps-num">5,000</div><div class="ps-lbl">Meals/Day</div></div>
+          <div class="ps"><div class="ps-num">12</div><div class="ps-lbl">Cities</div></div>
+        </div>
+        <a href="#donate" class="prog-link">Support This →</a>
+      </div>
+    </div>
+    <div class="prog-card fade-up">
+      <img class="prog-img" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80" alt="Food rescue">
+      <div class="prog-top green">
+        <div class="prog-emoji">🌾</div>
+        <div class="prog-name">Food Rescue Network</div>
+        <span class="prog-tag">Zero Waste</span>
+      </div>
+      <div class="prog-body">
+        <p class="prog-desc">We partner with 400+ hotels and restaurants to rescue edible surplus food and redistribute it within 2 hours.</p>
+        <div class="prog-stats">
+          <div class="ps"><div class="ps-num">400+</div><div class="ps-lbl">Partners</div></div>
+          <div class="ps"><div class="ps-num">800kg</div><div class="ps-lbl">Rescued/Day</div></div>
+        </div>
+        <a href="#donate" class="prog-link">Support This →</a>
+      </div>
+    </div>
+    <div class="prog-card fade-up">
+      <img class="prog-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Community kitchen">
+      <div class="prog-top red">
+        <div class="prog-emoji">👩‍🍳</div>
+        <div class="prog-name">Community Kitchens</div>
+        <span class="prog-tag">Empowerment</span>
+      </div>
+      <div class="prog-body">
+        <p class="prog-desc">We set up kitchens that employ local women, train them in food safety, and produce nutritious meals for their neighborhoods.</p>
+        <div class="prog-stats">
+          <div class="ps"><div class="ps-num">28</div><div class="ps-lbl">Kitchens</div></div>
+          <div class="ps"><div class="ps-num">340</div><div class="ps-lbl">Jobs Created</div></div>
+        </div>
+        <a href="#donate" class="prog-link">Support This →</a>
+      </div>
+    </div>
+    <div class="prog-card fade-up">
+      <img class="prog-img" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="School meals">
+      <div class="prog-top yellow">
+        <div class="prog-emoji">🎒</div>
+        <div class="prog-name">School Nutrition Plan</div>
+        <span class="prog-tag">Children First</span>
+      </div>
+      <div class="prog-body">
+        <p class="prog-desc">Nutritious mid-day meals for children in government schools, ensuring no child is too hungry to learn.</p>
+        <div class="prog-stats">
+          <div class="ps"><div class="ps-num">120</div><div class="ps-lbl">Schools</div></div>
+          <div class="ps"><div class="ps-num">18K</div><div class="ps-lbl">Children</div></div>
+        </div>
+        <a href="#donate" class="prog-link">Support This →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE HELP -->
+<section id="how">
+  <div class="how-inner">
+    <div class="sec-header fade-up">
+      <div class="eyebrow">The Process</div>
+      <h2 class="sec-title">How Your <span>Donation Becomes Meals</span></h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step fade-up">
+        <div class="how-num"><img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=200&q=80" alt="Donate"></div>
+        <div class="how-step-t">You Donate</div>
+        <div class="how-step-d">Every rupee goes directly to procuring and cooking food. No middlemen, no admin bloat.</div>
+      </div>
+      <div class="how-step fade-up">
+        <div class="how-num"><img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=200&q=80" alt="Cook"></div>
+        <div class="how-step-t">We Cook</div>
+        <div class="how-step-d">Community kitchens cook fresh, nutritious meals using locally sourced ingredients within 4 hours.</div>
+      </div>
+      <div class="how-step fade-up">
+        <div class="how-num"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=200&q=80" alt="Deliver"></div>
+        <div class="how-step-t">We Deliver</div>
+        <div class="how-step-d">Volunteer teams bring hot meals to slums, shelters, hospitals, and public spaces.</div>
+      </div>
+      <div class="how-step fade-up">
+        <div class="how-num"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=200&q=80" alt="Impact"></div>
+        <div class="how-step-t">Lives Change</div>
+        <div class="how-step-d">Families eat, children focus in school, and communities grow stronger — one meal at a time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL WORK GALLERY -->
+<section id="realwork">
+  <div class="realwork-inner">
+    <div class="sec-header fade-up">
+      <div class="eyebrow">On the Ground</div>
+      <h2 class="sec-title">See Our <span>Work in Action</span></h2>
+    </div>
+    <div class="rw-grid">
+      <div class="rw-item fade-up">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80" alt="Children receiving food">
+        <div class="rw-caption"><span class="rw-tag">Daily Meals</span><br>Children receiving hot meals — Chennai Distribution Drive</div>
+      </div>
+      <div class="rw-item fade-up">
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=500&q=80" alt="Volunteers">
+        <div class="rw-caption"><span class="rw-tag">Volunteers</span><br>Our team of 1,200+ volunteers in action</div>
+      </div>
+      <div class="rw-item fade-up">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Kitchen">
+        <div class="rw-caption"><span class="rw-tag">Community Kitchen</span><br>Women-led kitchen in Hyderabad</div>
+      </div>
+      <div class="rw-item fade-up">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80" alt="Fresh produce">
+        <div class="rw-caption"><span class="rw-tag">Food Rescue</span><br>800kg of fresh produce rescued daily</div>
+      </div>
+      <div class="rw-item fade-up">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="School">
+        <div class="rw-caption"><span class="rw-tag">School Nutrition</span><br>18,000 children fed every school day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testi-inner">
+    <div class="sec-header fade-up">
+      <div class="eyebrow">Real Stories</div>
+      <h2 class="sec-title" style="color:#fff">Lives <span style="color:var(--yellow)">Transformed</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="ts-card fade-up">
+        <img class="ts-img" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500&q=80" alt="Beneficiary">
+        <div class="ts-body">
+          <div class="ts-stars">★★★★★</div>
+          <p class="ts-text">"For three months we were struggling. FeedHope delivered meals to our family every single day. My children could eat properly and stay in school."</p>
+          <div class="ts-auth">
+            <img class="ts-av" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80" alt="Lakshmi">
+            <div><div class="ts-name">Lakshmi Devi</div><div class="ts-loc">Daily Meal Drive Beneficiary · Chennai</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ts-card fade-up">
+        <img class="ts-img" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=500&q=80" alt="Rani">
+        <div class="ts-body">
+          <div class="ts-stars">★★★★★</div>
+          <p class="ts-text">"FeedHope's community kitchen not only fed my family but gave me a job. I now earn ₹12,000 a month and train other women too."</p>
+          <div class="ts-auth">
+            <img class="ts-av" src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=100&q=80" alt="Rani">
+            <div><div class="ts-name">Rani Kumari</div><div class="ts-loc">Community Kitchen Employee · Hyderabad</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ts-card fade-up">
+        <img class="ts-img" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="School">
+        <div class="ts-body">
+          <div class="ts-stars">★★★★★</div>
+          <p class="ts-text">"My daughter used to skip school because she was hungry. Since FeedHope started school meals, her attendance is 100% and her marks have improved!"</p>
+          <div class="ts-auth">
+            <img class="ts-av" src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?w=100&q=80" alt="Raju">
+            <div><div class="ts-name">Raju Prasad</div><div class="ts-loc">School Nutrition Program · Bengaluru</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="donate-inner">
+    <div class="donate-l fade-up">
+      <div class="eyebrow">Make a Difference</div>
+      <h2 class="sec-title">Your ₹500 Can <span>Feed a Family</span></h2>
+      <p class="sec-body">Every rupee you give is tracked and converted into real meals for real people. Choose an amount and see the impact your donation creates.</p>
+      <div class="donate-amounts">
+        <button class="da" onclick="setAmt(this,'100')">₹100</button>
+        <button class="da active" onclick="setAmt(this,'500')">₹500</button>
+        <button class="da" onclick="setAmt(this,'1000')">₹1,000</button>
+        <button class="da" onclick="setAmt(this,'5000')">₹5,000</button>
+        <button class="da" onclick="setAmt(this,'custom')">Custom</button>
+      </div>
+      <div class="donate-impact">
+        <div class="di-title" id="impact-title">₹500 can provide:</div>
+        <div class="di-items" id="impact-list">
+          <div class="di-item">5 nutritious meals for hungry children</div>
+          <div class="di-item">1 day of food for an entire family</div>
+          <div class="di-item">Fresh vegetables for a community kitchen</div>
+          <div class="di-item">Delivery of meals to 3 locations</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="donate-box">
+        <h3>Donate Now ❤️</h3>
+        <p>100% of your donation goes directly to feeding people. We are 80G certified — your donation is tax deductible.</p>
+        <div class="df"><label>Full Name</label><input type="text" placeholder="Hemanth Kumar" id="dname"></div>
+        <div class="df"><label>Email Address</label><input type="email" placeholder="hemanth@gmail.com"></div>
+        <div class="df"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"></div>
+        <div class="df"><label>Donation Amount</label>
+          <select>
+            <option>₹100 — 1 Meal</option>
+            <option selected>₹500 — 5 Meals</option>
+            <option>₹1,000 — 10 Meals</option>
+            <option>₹5,000 — 50 Meals</option>
+          </select>
+        </div>
+        <button class="donate-btn" onclick="handleDonate(this)">🍱 Donate & Feed Someone Today</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder">
+  <div class="founder-bg">
+    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=40" alt="bg">
+  </div>
+  <div class="founder-inner fade-up">
+    <div class="founder-photo">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80" alt="Hemanth Kumar">
+    </div>
+    <p class="founder-quote">"Hunger is not a natural disaster. It is a man-made problem — and therefore, it has a man-made solution. I believe we are that solution."</p>
+    <div class="founder-name-big">— Hemanth Kumar</div>
+    <div class="founder-role">Founder & Executive Director, FeedHope Foundation</div>
+    <div class="founder-mission">
+      <p class="fm-text">🎯 <strong>Our Vision:</strong> A hunger-free India by 2035. We are building the infrastructure — community kitchens, food rescue networks, volunteer armies — to make it happen. Join us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">FeedHope Foundation</span>
+      <p>Founded by Hemanth Kumar in 2019. Fighting hunger across India. 80G Certified · FCRA Registered.</p>
+    </div>
+    <div class="fc"><h4>Programs</h4><ul><li><a href="#programs">Daily Meal Drive</a></li><li><a href="#programs">Food Rescue</a></li><li><a href="#programs">Community Kitchens</a></li><li><a href="#programs">School Nutrition</a></li></ul></div>
+    <div class="fc"><h4>About</h4><ul><li><a href="#about">Our Story</a></li><li><a href="#how">How It Works</a></li><li><a href="#testimonials">Stories</a></li><li><a href="#founder">Founder</a></li></ul></div>
+    <div class="fc"><h4>Get Involved</h4><ul><li><a href="#donate">Donate</a></li><li><a href="#">Volunteer</a></li><li><a href="#">Corporate CSR</a></li><li><a href="#">Contact Us</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FeedHope Foundation · Founded by Hemanth Kumar · Built using Claude AI for InAmigos Foundation Task 3</p>
+    <div class="socials">
+      <a class="soc" href="#">📘</a><a class="soc" href="#">📸</a><a class="soc" href="#">🐦</a><a class="soc" href="#">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Counters
+function animCount(el,target,dur){let s=0,step=target/(dur/16);const t=setInterval(()=>{s=Math.min(s+step,target);el.textContent=Math.floor(s);if(s>=target)clearInterval(t)},16)}
+let counted=false;
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&!counted){counted=true;
+  setTimeout(()=>animCount(document.getElementById('c1'),240,2000),100);
+  setTimeout(()=>animCount(document.getElementById('c2'),32,1500),300);
+  setTimeout(()=>animCount(document.getElementById('c3'),1200,1800),500);
+  setTimeout(()=>animCount(document.getElementById('c4'),92,1500),700);
+}},{threshold:.3}).observe(document.getElementById('hero'));
+
+// Fade scroll
+const fades=document.querySelectorAll('.fade-up');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+fades.forEach(f=>obs.observe(f));
+setTimeout(()=>fades.forEach(f=>{if(f.getBoundingClientRect().top<window.innerHeight)f.classList.add('show')}),200);
+
+// Donate
+const impactData={
+  '100':['1 nutritious meal for a hungry child','Vegetables for one family meal','Transport to 1 delivery location','100% goes directly to food'],
+  '500':['5 nutritious meals for hungry children','1 day of food for an entire family','Fresh vegetables for a community kitchen','Delivery to 3 locations'],
+  '1000':['10 meals for children in school','2 families fed for a full day','Cooking gas for 3 days','Feeds 4 elderly for a week'],
+  '5000':['50 meals across 5 locations','Stocks a kitchen for a full day','Feeds 20 families for one day','Powers school meals for a week'],
+  'custom':['Your amount makes a real difference','100% goes to food','80G tax receipt provided','Name a meal for someone you love']
+};
+function setAmt(btn,amt){
+  document.querySelectorAll('.da').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const d=impactData[amt]||impactData['500'];
+  document.getElementById('impact-title').textContent=`₹${amt==='custom'?'Your Amount':amt} can provide:`;
+  document.getElementById('impact-list').innerHTML=d.map(i=>`<div class="di-item">${i}</div>`).join('');
+}
+function handleDonate(btn){
+  const name=document.getElementById('dname').value||'Friend';
+  btn.textContent=`✅ Thank you, ${name}! Donation Recorded!`;
+  btn.style.background='#2E7D32';btn.style.color='#fff';btn.disabled=true;
+}
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').style.boxShadow=scrollY>40?'0 4px 30px rgba(255,107,0,.2)':'0 2px 20px rgba(255,107,0,.15)'});
+</script>
+</body>
+</html>
